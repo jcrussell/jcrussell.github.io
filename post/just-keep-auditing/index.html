@@ -10,7 +10,7 @@
 <meta name="description" content="Letting Claude audit and fix the Rust symbolic execution engine eight times over two months and no sign of convergence.">
 <meta name="author" content="Jonathan Crussell">
 <link rel="canonical" href="/post/just-keep-auditing/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.f9e97af24ce0a03563c4878d7aa7c6e4d1582b55c13992db01f85e1bf2c25c0f.css" integrity="sha256-&#43;el68kzgoDVjxIeNeqfG5NFYK1XBOZLbAfheG/LCXA8=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.77d85df25e38e3f0748cf697bb3707c30441b66d7c4a0e075ceb90a4683185fd.css" integrity="sha256-d9hd8l444/B0jPaXuzcHwwRBtm18Sg4HXOuQpGgxhf0=" rel="preload stylesheet" as="style">
 <link rel="icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -240,100 +240,100 @@ two-month period, producing a total of 855 findings (yikes). This table shows
 the number of findings (and their priorities) for each audit:</p>
 <p><strong>Audit findings per round with priority</strong></p>
 <table>
-  <thead>
-      <tr>
-          <th style="text-align: right">Round</th>
-          <th>Started</th>
-          <th style="text-align: right">P1</th>
-          <th style="text-align: right">P2</th>
-          <th style="text-align: right">P3</th>
-          <th style="text-align: right">P4</th>
-          <th style="text-align: right">Total</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td style="text-align: right">1</td>
-          <td>2026-07-31</td>
-          <td style="text-align: right">8</td>
-          <td style="text-align: right">48</td>
-          <td style="text-align: right">89</td>
-          <td style="text-align: right">72</td>
-          <td style="text-align: right">217</td>
-      </tr>
-      <tr>
-          <td style="text-align: right">2</td>
-          <td>2026-08-05</td>
-          <td style="text-align: right">4</td>
-          <td style="text-align: right">15</td>
-          <td style="text-align: right">51</td>
-          <td style="text-align: right">68</td>
-          <td style="text-align: right">138</td>
-      </tr>
-      <tr>
-          <td style="text-align: right">3</td>
-          <td>2026-08-08</td>
-          <td style="text-align: right">5</td>
-          <td style="text-align: right">8</td>
-          <td style="text-align: right">27</td>
-          <td style="text-align: right">55</td>
-          <td style="text-align: right">95</td>
-      </tr>
-      <tr>
-          <td style="text-align: right">4</td>
-          <td>2026-08-09</td>
-          <td style="text-align: right">5</td>
-          <td style="text-align: right">14</td>
-          <td style="text-align: right">40</td>
-          <td style="text-align: right">24</td>
-          <td style="text-align: right">83</td>
-      </tr>
-      <tr>
-          <td style="text-align: right">5</td>
-          <td>2026-08-12</td>
-          <td style="text-align: right">7</td>
-          <td style="text-align: right">7</td>
-          <td style="text-align: right">24</td>
-          <td style="text-align: right">41</td>
-          <td style="text-align: right">79</td>
-      </tr>
-      <tr>
-          <td style="text-align: right">6</td>
-          <td>2026-08-20</td>
-          <td style="text-align: right">1</td>
-          <td style="text-align: right">8</td>
-          <td style="text-align: right">23</td>
-          <td style="text-align: right">37</td>
-          <td style="text-align: right">69</td>
-      </tr>
-      <tr>
-          <td style="text-align: right">7</td>
-          <td>2026-09-04</td>
-          <td style="text-align: right">6</td>
-          <td style="text-align: right">12</td>
-          <td style="text-align: right">36</td>
-          <td style="text-align: right">32</td>
-          <td style="text-align: right">86</td>
-      </tr>
-      <tr>
-          <td style="text-align: right">8</td>
-          <td>2026-09-13</td>
-          <td style="text-align: right">2</td>
-          <td style="text-align: right">9</td>
-          <td style="text-align: right">39</td>
-          <td style="text-align: right">38</td>
-          <td style="text-align: right">88</td>
-      </tr>
-      <tr>
-          <td style="text-align: right"><strong>Total</strong></td>
-          <td></td>
-          <td style="text-align: right"><strong>38</strong></td>
-          <td style="text-align: right"><strong>121</strong></td>
-          <td style="text-align: right"><strong>329</strong></td>
-          <td style="text-align: right"><strong>367</strong></td>
-          <td style="text-align: right"><strong>855</strong></td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th style="text-align: right">Round</th>
+					<th>Started</th>
+					<th style="text-align: right">P1</th>
+					<th style="text-align: right">P2</th>
+					<th style="text-align: right">P3</th>
+					<th style="text-align: right">P4</th>
+					<th style="text-align: right">Total</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: right">1</td>
+					<td>2026-07-31</td>
+					<td style="text-align: right">8</td>
+					<td style="text-align: right">48</td>
+					<td style="text-align: right">89</td>
+					<td style="text-align: right">72</td>
+					<td style="text-align: right">217</td>
+			</tr>
+			<tr>
+					<td style="text-align: right">2</td>
+					<td>2026-08-05</td>
+					<td style="text-align: right">4</td>
+					<td style="text-align: right">15</td>
+					<td style="text-align: right">51</td>
+					<td style="text-align: right">68</td>
+					<td style="text-align: right">138</td>
+			</tr>
+			<tr>
+					<td style="text-align: right">3</td>
+					<td>2026-08-08</td>
+					<td style="text-align: right">5</td>
+					<td style="text-align: right">8</td>
+					<td style="text-align: right">27</td>
+					<td style="text-align: right">55</td>
+					<td style="text-align: right">95</td>
+			</tr>
+			<tr>
+					<td style="text-align: right">4</td>
+					<td>2026-08-09</td>
+					<td style="text-align: right">5</td>
+					<td style="text-align: right">14</td>
+					<td style="text-align: right">40</td>
+					<td style="text-align: right">24</td>
+					<td style="text-align: right">83</td>
+			</tr>
+			<tr>
+					<td style="text-align: right">5</td>
+					<td>2026-08-12</td>
+					<td style="text-align: right">7</td>
+					<td style="text-align: right">7</td>
+					<td style="text-align: right">24</td>
+					<td style="text-align: right">41</td>
+					<td style="text-align: right">79</td>
+			</tr>
+			<tr>
+					<td style="text-align: right">6</td>
+					<td>2026-08-20</td>
+					<td style="text-align: right">1</td>
+					<td style="text-align: right">8</td>
+					<td style="text-align: right">23</td>
+					<td style="text-align: right">37</td>
+					<td style="text-align: right">69</td>
+			</tr>
+			<tr>
+					<td style="text-align: right">7</td>
+					<td>2026-09-04</td>
+					<td style="text-align: right">6</td>
+					<td style="text-align: right">12</td>
+					<td style="text-align: right">36</td>
+					<td style="text-align: right">32</td>
+					<td style="text-align: right">86</td>
+			</tr>
+			<tr>
+					<td style="text-align: right">8</td>
+					<td>2026-09-13</td>
+					<td style="text-align: right">2</td>
+					<td style="text-align: right">9</td>
+					<td style="text-align: right">39</td>
+					<td style="text-align: right">38</td>
+					<td style="text-align: right">88</td>
+			</tr>
+			<tr>
+					<td style="text-align: right"><strong>Total</strong></td>
+					<td></td>
+					<td style="text-align: right"><strong>38</strong></td>
+					<td style="text-align: right"><strong>121</strong></td>
+					<td style="text-align: right"><strong>329</strong></td>
+					<td style="text-align: right"><strong>367</strong></td>
+					<td style="text-align: right"><strong>855</strong></td>
+			</tr>
+	</tbody>
 </table>
 <p>These are based on Claude&rsquo;s self-assigned priorities (assigned by a finder
 agent and confirmed by a verifier agent). P1 is the highest priority and P4 is
@@ -357,80 +357,80 @@ this confusion.</p>
 <p>Hidden in the table above is the breakdown of bugs, tasks, and chores:</p>
 <p><strong>Audit findings per round broken down by type</strong></p>
 <table>
-  <thead>
-      <tr>
-          <th style="text-align: right">Round</th>
-          <th style="text-align: right">Bug</th>
-          <th style="text-align: right">Task</th>
-          <th style="text-align: right">Chore</th>
-          <th style="text-align: right">Total</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td style="text-align: right">1</td>
-          <td style="text-align: right">60</td>
-          <td style="text-align: right">21</td>
-          <td style="text-align: right">136</td>
-          <td style="text-align: right">217</td>
-      </tr>
-      <tr>
-          <td style="text-align: right">2</td>
-          <td style="text-align: right">37</td>
-          <td style="text-align: right">0</td>
-          <td style="text-align: right">101</td>
-          <td style="text-align: right">138</td>
-      </tr>
-      <tr>
-          <td style="text-align: right">3</td>
-          <td style="text-align: right">21</td>
-          <td style="text-align: right">12</td>
-          <td style="text-align: right">62</td>
-          <td style="text-align: right">95</td>
-      </tr>
-      <tr>
-          <td style="text-align: right">4</td>
-          <td style="text-align: right">41</td>
-          <td style="text-align: right">0</td>
-          <td style="text-align: right">42</td>
-          <td style="text-align: right">83</td>
-      </tr>
-      <tr>
-          <td style="text-align: right">5</td>
-          <td style="text-align: right">20</td>
-          <td style="text-align: right">59</td>
-          <td style="text-align: right">0</td>
-          <td style="text-align: right">79</td>
-      </tr>
-      <tr>
-          <td style="text-align: right">6</td>
-          <td style="text-align: right">0</td>
-          <td style="text-align: right">69</td>
-          <td style="text-align: right">0</td>
-          <td style="text-align: right">69</td>
-      </tr>
-      <tr>
-          <td style="text-align: right">7</td>
-          <td style="text-align: right">21</td>
-          <td style="text-align: right">14</td>
-          <td style="text-align: right">51</td>
-          <td style="text-align: right">86</td>
-      </tr>
-      <tr>
-          <td style="text-align: right">8</td>
-          <td style="text-align: right">22</td>
-          <td style="text-align: right">66</td>
-          <td style="text-align: right">0</td>
-          <td style="text-align: right">88</td>
-      </tr>
-      <tr>
-          <td style="text-align: right"><strong>Total</strong></td>
-          <td style="text-align: right"><strong>222</strong></td>
-          <td style="text-align: right"><strong>241</strong></td>
-          <td style="text-align: right"><strong>392</strong></td>
-          <td style="text-align: right"><strong>855</strong></td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th style="text-align: right">Round</th>
+					<th style="text-align: right">Bug</th>
+					<th style="text-align: right">Task</th>
+					<th style="text-align: right">Chore</th>
+					<th style="text-align: right">Total</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: right">1</td>
+					<td style="text-align: right">60</td>
+					<td style="text-align: right">21</td>
+					<td style="text-align: right">136</td>
+					<td style="text-align: right">217</td>
+			</tr>
+			<tr>
+					<td style="text-align: right">2</td>
+					<td style="text-align: right">37</td>
+					<td style="text-align: right">0</td>
+					<td style="text-align: right">101</td>
+					<td style="text-align: right">138</td>
+			</tr>
+			<tr>
+					<td style="text-align: right">3</td>
+					<td style="text-align: right">21</td>
+					<td style="text-align: right">12</td>
+					<td style="text-align: right">62</td>
+					<td style="text-align: right">95</td>
+			</tr>
+			<tr>
+					<td style="text-align: right">4</td>
+					<td style="text-align: right">41</td>
+					<td style="text-align: right">0</td>
+					<td style="text-align: right">42</td>
+					<td style="text-align: right">83</td>
+			</tr>
+			<tr>
+					<td style="text-align: right">5</td>
+					<td style="text-align: right">20</td>
+					<td style="text-align: right">59</td>
+					<td style="text-align: right">0</td>
+					<td style="text-align: right">79</td>
+			</tr>
+			<tr>
+					<td style="text-align: right">6</td>
+					<td style="text-align: right">0</td>
+					<td style="text-align: right">69</td>
+					<td style="text-align: right">0</td>
+					<td style="text-align: right">69</td>
+			</tr>
+			<tr>
+					<td style="text-align: right">7</td>
+					<td style="text-align: right">21</td>
+					<td style="text-align: right">14</td>
+					<td style="text-align: right">51</td>
+					<td style="text-align: right">86</td>
+			</tr>
+			<tr>
+					<td style="text-align: right">8</td>
+					<td style="text-align: right">22</td>
+					<td style="text-align: right">66</td>
+					<td style="text-align: right">0</td>
+					<td style="text-align: right">88</td>
+			</tr>
+			<tr>
+					<td style="text-align: right"><strong>Total</strong></td>
+					<td style="text-align: right"><strong>222</strong></td>
+					<td style="text-align: right"><strong>241</strong></td>
+					<td style="text-align: right"><strong>392</strong></td>
+					<td style="text-align: right"><strong>855</strong></td>
+			</tr>
+	</tbody>
 </table>
 <p>Again, these are based on Claude&rsquo;s self-assigned categorizations for bug versus
 task versus chore. In round 6, it decided to make everything a task
@@ -459,82 +459,82 @@ at commit <code>2e6cac6f5</code> (2026-07-30) and the analysis snapshot was at c
 <code>8c157f891</code>. The bugs introduced by model are as follows:</p>
 <p><strong>Bugs already in the code at the audit baseline (2026-07-30)</strong></p>
 <table>
-  <thead>
-      <tr>
-          <th>Model</th>
-          <th style="text-align: right">Bugs</th>
-          <th style="text-align: right">P1</th>
-          <th style="text-align: right">P2</th>
-          <th style="text-align: right">P3</th>
-          <th style="text-align: right">P4</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>Claude Opus 4.8</td>
-          <td style="text-align: right">48</td>
-          <td style="text-align: right">4</td>
-          <td style="text-align: right">17</td>
-          <td style="text-align: right">25</td>
-          <td style="text-align: right">2</td>
-      </tr>
-      <tr>
-          <td>Claude Opus 4.7</td>
-          <td style="text-align: right">47</td>
-          <td style="text-align: right">11</td>
-          <td style="text-align: right">21</td>
-          <td style="text-align: right">13</td>
-          <td style="text-align: right">2</td>
-      </tr>
-      <tr>
-          <td>Claude Opus 4.5</td>
-          <td style="text-align: right">31</td>
-          <td style="text-align: right">4</td>
-          <td style="text-align: right">14</td>
-          <td style="text-align: right">13</td>
-          <td style="text-align: right">0</td>
-      </tr>
-      <tr>
-          <td>Claude Opus 4.6</td>
-          <td style="text-align: right">26</td>
-          <td style="text-align: right">5</td>
-          <td style="text-align: right">11</td>
-          <td style="text-align: right">10</td>
-          <td style="text-align: right">0</td>
-      </tr>
-      <tr>
-          <td>Claude Fable 5</td>
-          <td style="text-align: right">6</td>
-          <td style="text-align: right">1</td>
-          <td style="text-align: right">4</td>
-          <td style="text-align: right">1</td>
-          <td style="text-align: right">0</td>
-      </tr>
-      <tr>
-          <td>Human / upstream</td>
-          <td style="text-align: right">6</td>
-          <td style="text-align: right">0</td>
-          <td style="text-align: right">4</td>
-          <td style="text-align: right">2</td>
-          <td style="text-align: right">0</td>
-      </tr>
-      <tr>
-          <td>Ambiguous</td>
-          <td style="text-align: right">67</td>
-          <td style="text-align: right">10</td>
-          <td style="text-align: right">28</td>
-          <td style="text-align: right">29</td>
-          <td style="text-align: right">0</td>
-      </tr>
-      <tr>
-          <td><strong>Total</strong></td>
-          <td style="text-align: right"><strong>231</strong></td>
-          <td style="text-align: right">35</td>
-          <td style="text-align: right">99</td>
-          <td style="text-align: right">93</td>
-          <td style="text-align: right">4</td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Model</th>
+					<th style="text-align: right">Bugs</th>
+					<th style="text-align: right">P1</th>
+					<th style="text-align: right">P2</th>
+					<th style="text-align: right">P3</th>
+					<th style="text-align: right">P4</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Claude Opus 4.8</td>
+					<td style="text-align: right">48</td>
+					<td style="text-align: right">4</td>
+					<td style="text-align: right">17</td>
+					<td style="text-align: right">25</td>
+					<td style="text-align: right">2</td>
+			</tr>
+			<tr>
+					<td>Claude Opus 4.7</td>
+					<td style="text-align: right">47</td>
+					<td style="text-align: right">11</td>
+					<td style="text-align: right">21</td>
+					<td style="text-align: right">13</td>
+					<td style="text-align: right">2</td>
+			</tr>
+			<tr>
+					<td>Claude Opus 4.5</td>
+					<td style="text-align: right">31</td>
+					<td style="text-align: right">4</td>
+					<td style="text-align: right">14</td>
+					<td style="text-align: right">13</td>
+					<td style="text-align: right">0</td>
+			</tr>
+			<tr>
+					<td>Claude Opus 4.6</td>
+					<td style="text-align: right">26</td>
+					<td style="text-align: right">5</td>
+					<td style="text-align: right">11</td>
+					<td style="text-align: right">10</td>
+					<td style="text-align: right">0</td>
+			</tr>
+			<tr>
+					<td>Claude Fable 5</td>
+					<td style="text-align: right">6</td>
+					<td style="text-align: right">1</td>
+					<td style="text-align: right">4</td>
+					<td style="text-align: right">1</td>
+					<td style="text-align: right">0</td>
+			</tr>
+			<tr>
+					<td>Human / upstream</td>
+					<td style="text-align: right">6</td>
+					<td style="text-align: right">0</td>
+					<td style="text-align: right">4</td>
+					<td style="text-align: right">2</td>
+					<td style="text-align: right">0</td>
+			</tr>
+			<tr>
+					<td>Ambiguous</td>
+					<td style="text-align: right">67</td>
+					<td style="text-align: right">10</td>
+					<td style="text-align: right">28</td>
+					<td style="text-align: right">29</td>
+					<td style="text-align: right">0</td>
+			</tr>
+			<tr>
+					<td><strong>Total</strong></td>
+					<td style="text-align: right"><strong>231</strong></td>
+					<td style="text-align: right">35</td>
+					<td style="text-align: right">99</td>
+					<td style="text-align: right">93</td>
+					<td style="text-align: right">4</td>
+			</tr>
+	</tbody>
 </table>
 <p>It is surprising to see just how many models have contributed to the project.
 Opus 5.5 is too new to have written code before the beginning of the auditing.
@@ -543,90 +543,90 @@ better) and was curious which models wrote most of the code. Perhaps models
 with many bugs just wrote more code:</p>
 <p><strong>Code at the audit baseline, with bugs per 1k production lines</strong></p>
 <table>
-  <thead>
-      <tr>
-          <th>Model</th>
-          <th style="text-align: right">Production</th>
-          <th style="text-align: right">Test</th>
-          <th style="text-align: right">Total</th>
-          <th style="text-align: right">Bugs</th>
-          <th style="text-align: right">Per 1k production lines</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>Claude Opus 4.8</td>
-          <td style="text-align: right">38,889</td>
-          <td style="text-align: right">24,704</td>
-          <td style="text-align: right">63,593</td>
-          <td style="text-align: right">48</td>
-          <td style="text-align: right">1.23</td>
-      </tr>
-      <tr>
-          <td>Claude Opus 4.7</td>
-          <td style="text-align: right">29,910</td>
-          <td style="text-align: right">19,962</td>
-          <td style="text-align: right">49,872</td>
-          <td style="text-align: right">47</td>
-          <td style="text-align: right">1.57</td>
-      </tr>
-      <tr>
-          <td>Claude Opus 4.6</td>
-          <td style="text-align: right">18,222</td>
-          <td style="text-align: right">4,096</td>
-          <td style="text-align: right">22,318</td>
-          <td style="text-align: right">26</td>
-          <td style="text-align: right">1.43</td>
-      </tr>
-      <tr>
-          <td>Claude Opus 4.5</td>
-          <td style="text-align: right">12,784</td>
-          <td style="text-align: right">1,706</td>
-          <td style="text-align: right">14,490</td>
-          <td style="text-align: right">31</td>
-          <td style="text-align: right">2.42</td>
-      </tr>
-      <tr>
-          <td>Claude Fable 5</td>
-          <td style="text-align: right">2,230</td>
-          <td style="text-align: right">1,510</td>
-          <td style="text-align: right">3,740</td>
-          <td style="text-align: right">6</td>
-          <td style="text-align: right">2.69</td>
-      </tr>
-      <tr>
-          <td>Human / upstream / bot</td>
-          <td style="text-align: right">3,213</td>
-          <td style="text-align: right">328</td>
-          <td style="text-align: right">3,541</td>
-          <td style="text-align: right">6</td>
-          <td style="text-align: right">1.87</td>
-      </tr>
-      <tr>
-          <td>Claude Sonnet 5</td>
-          <td style="text-align: right">467</td>
-          <td style="text-align: right">770</td>
-          <td style="text-align: right">1,237</td>
-          <td style="text-align: right">0</td>
-          <td style="text-align: right">0.00</td>
-      </tr>
-      <tr>
-          <td>Ambiguous</td>
-          <td style="text-align: right">—</td>
-          <td style="text-align: right">—</td>
-          <td style="text-align: right">—</td>
-          <td style="text-align: right">67</td>
-          <td style="text-align: right">—</td>
-      </tr>
-      <tr>
-          <td><strong>Total</strong></td>
-          <td style="text-align: right"><strong>105,715</strong></td>
-          <td style="text-align: right"><strong>53,076</strong></td>
-          <td style="text-align: right"><strong>158,791</strong></td>
-          <td style="text-align: right"><strong>231</strong></td>
-          <td style="text-align: right"><strong>2.19</strong></td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Model</th>
+					<th style="text-align: right">Production</th>
+					<th style="text-align: right">Test</th>
+					<th style="text-align: right">Total</th>
+					<th style="text-align: right">Bugs</th>
+					<th style="text-align: right">Per 1k production lines</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Claude Opus 4.8</td>
+					<td style="text-align: right">38,889</td>
+					<td style="text-align: right">24,704</td>
+					<td style="text-align: right">63,593</td>
+					<td style="text-align: right">48</td>
+					<td style="text-align: right">1.23</td>
+			</tr>
+			<tr>
+					<td>Claude Opus 4.7</td>
+					<td style="text-align: right">29,910</td>
+					<td style="text-align: right">19,962</td>
+					<td style="text-align: right">49,872</td>
+					<td style="text-align: right">47</td>
+					<td style="text-align: right">1.57</td>
+			</tr>
+			<tr>
+					<td>Claude Opus 4.6</td>
+					<td style="text-align: right">18,222</td>
+					<td style="text-align: right">4,096</td>
+					<td style="text-align: right">22,318</td>
+					<td style="text-align: right">26</td>
+					<td style="text-align: right">1.43</td>
+			</tr>
+			<tr>
+					<td>Claude Opus 4.5</td>
+					<td style="text-align: right">12,784</td>
+					<td style="text-align: right">1,706</td>
+					<td style="text-align: right">14,490</td>
+					<td style="text-align: right">31</td>
+					<td style="text-align: right">2.42</td>
+			</tr>
+			<tr>
+					<td>Claude Fable 5</td>
+					<td style="text-align: right">2,230</td>
+					<td style="text-align: right">1,510</td>
+					<td style="text-align: right">3,740</td>
+					<td style="text-align: right">6</td>
+					<td style="text-align: right">2.69</td>
+			</tr>
+			<tr>
+					<td>Human / upstream / bot</td>
+					<td style="text-align: right">3,213</td>
+					<td style="text-align: right">328</td>
+					<td style="text-align: right">3,541</td>
+					<td style="text-align: right">6</td>
+					<td style="text-align: right">1.87</td>
+			</tr>
+			<tr>
+					<td>Claude Sonnet 5</td>
+					<td style="text-align: right">467</td>
+					<td style="text-align: right">770</td>
+					<td style="text-align: right">1,237</td>
+					<td style="text-align: right">0</td>
+					<td style="text-align: right">0.00</td>
+			</tr>
+			<tr>
+					<td>Ambiguous</td>
+					<td style="text-align: right">—</td>
+					<td style="text-align: right">—</td>
+					<td style="text-align: right">—</td>
+					<td style="text-align: right">67</td>
+					<td style="text-align: right">—</td>
+			</tr>
+			<tr>
+					<td><strong>Total</strong></td>
+					<td style="text-align: right"><strong>105,715</strong></td>
+					<td style="text-align: right"><strong>53,076</strong></td>
+					<td style="text-align: right"><strong>158,791</strong></td>
+					<td style="text-align: right"><strong>231</strong></td>
+					<td style="text-align: right"><strong>2.19</strong></td>
+			</tr>
+	</tbody>
 </table>
 <p>Opus 4.8 wrote the most code (and bugs) but had the lowest bugs per 1k
 production lines. Sonnet 5 broke the measure by writing code with no bugs found
@@ -636,75 +636,75 @@ papers on bugs/LoC across models come out soon.</p>
 passes. This summarizes the changes in lines of code per subsystem:</p>
 <p><strong>What changed during the audit/fix loop, by subsystem (2026-07-30 → HEAD)</strong></p>
 <table>
-  <thead>
-      <tr>
-          <th>Subsystem</th>
-          <th style="text-align: right">Production</th>
-          <th style="text-align: right">Tests</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>exploration</td>
-          <td style="text-align: right">+3,008 (+17%)</td>
-          <td style="text-align: right">+10,119 (+155%)</td>
-      </tr>
-      <tr>
-          <td>vex</td>
-          <td style="text-align: right">+5,424 (+28%)</td>
-          <td style="text-align: right">+3,503 (+159%)</td>
-      </tr>
-      <tr>
-          <td>symbolic</td>
-          <td style="text-align: right">+2,230 (+18%)</td>
-          <td style="text-align: right">+4,495 (+56%)</td>
-      </tr>
-      <tr>
-          <td>procedures</td>
-          <td style="text-align: right">+1,383 (+15%)</td>
-          <td style="text-align: right">+3,793 (+31%)</td>
-      </tr>
-      <tr>
-          <td>syscalls</td>
-          <td style="text-align: right">+833 (+15%)</td>
-          <td style="text-align: right">+2,779 (+33%)</td>
-      </tr>
-      <tr>
-          <td>memory</td>
-          <td style="text-align: right">+1,281 (+27%)</td>
-          <td style="text-align: right">+3,156 (+67%)</td>
-      </tr>
-      <tr>
-          <td>interpreter</td>
-          <td style="text-align: right">+1,485 (+23%)</td>
-          <td style="text-align: right">+2,892 (+132%)</td>
-      </tr>
-      <tr>
-          <td>state</td>
-          <td style="text-align: right">+1,388 (+25%)</td>
-          <td style="text-align: right">+3,190 (+112%)</td>
-      </tr>
-      <tr>
-          <td>arch</td>
-          <td style="text-align: right">+956 (+29%)</td>
-          <td style="text-align: right">+1,532 (+167%)</td>
-      </tr>
-      <tr>
-          <td>callbacks</td>
-          <td style="text-align: right">−166 (−6%)</td>
-          <td style="text-align: right">+1,379 (+334%)</td>
-      </tr>
-      <tr>
-          <td>All other</td>
-          <td style="text-align: right">+1,513 (+15%)</td>
-          <td style="text-align: right">+3,932 (+141%)</td>
-      </tr>
-      <tr>
-          <td><strong>Total</strong></td>
-          <td style="text-align: right"><strong>+19,335 (+20%)</strong></td>
-          <td style="text-align: right"><strong>+40,770 (+80%)</strong></td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Subsystem</th>
+					<th style="text-align: right">Production</th>
+					<th style="text-align: right">Tests</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>exploration</td>
+					<td style="text-align: right">+3,008 (+17%)</td>
+					<td style="text-align: right">+10,119 (+155%)</td>
+			</tr>
+			<tr>
+					<td>vex</td>
+					<td style="text-align: right">+5,424 (+28%)</td>
+					<td style="text-align: right">+3,503 (+159%)</td>
+			</tr>
+			<tr>
+					<td>symbolic</td>
+					<td style="text-align: right">+2,230 (+18%)</td>
+					<td style="text-align: right">+4,495 (+56%)</td>
+			</tr>
+			<tr>
+					<td>procedures</td>
+					<td style="text-align: right">+1,383 (+15%)</td>
+					<td style="text-align: right">+3,793 (+31%)</td>
+			</tr>
+			<tr>
+					<td>syscalls</td>
+					<td style="text-align: right">+833 (+15%)</td>
+					<td style="text-align: right">+2,779 (+33%)</td>
+			</tr>
+			<tr>
+					<td>memory</td>
+					<td style="text-align: right">+1,281 (+27%)</td>
+					<td style="text-align: right">+3,156 (+67%)</td>
+			</tr>
+			<tr>
+					<td>interpreter</td>
+					<td style="text-align: right">+1,485 (+23%)</td>
+					<td style="text-align: right">+2,892 (+132%)</td>
+			</tr>
+			<tr>
+					<td>state</td>
+					<td style="text-align: right">+1,388 (+25%)</td>
+					<td style="text-align: right">+3,190 (+112%)</td>
+			</tr>
+			<tr>
+					<td>arch</td>
+					<td style="text-align: right">+956 (+29%)</td>
+					<td style="text-align: right">+1,532 (+167%)</td>
+			</tr>
+			<tr>
+					<td>callbacks</td>
+					<td style="text-align: right">−166 (−6%)</td>
+					<td style="text-align: right">+1,379 (+334%)</td>
+			</tr>
+			<tr>
+					<td>All other</td>
+					<td style="text-align: right">+1,513 (+15%)</td>
+					<td style="text-align: right">+3,932 (+141%)</td>
+			</tr>
+			<tr>
+					<td><strong>Total</strong></td>
+					<td style="text-align: right"><strong>+19,335 (+20%)</strong></td>
+					<td style="text-align: right"><strong>+40,770 (+80%)</strong></td>
+			</tr>
+	</tbody>
 </table>
 <p>The tests grew significantly in comparison to the production code. This was due
 to the prompt asking for a test case that failed on the bug and went green once
@@ -747,46 +747,46 @@ benchmark our Rust engine (commit <code>940333138</code>) against the upstream e
 <p>There is definitely a speedup, but the two biggest speedups come from subtle
 differences in the engines:</p>
 <table>
-  <thead>
-      <tr>
-          <th>Bench</th>
-          <th style="text-align: right">As measured</th>
-          <th>Explanation</th>
-          <th style="text-align: right">Equal footing</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><code>ekopartyctf2016_rev250</code></td>
-          <td style="text-align: right">51.06×</td>
-          <td><code>getenv</code> modeling differs: Rust returns NULL, Python a symbolic pointer</td>
-          <td style="text-align: right">≈ 2.8×</td>
-      </tr>
-      <tr>
-          <td><code>cow_fork_scaling</code></td>
-          <td style="text-align: right">33.95×</td>
-          <td>Rust skips the symbolic return-address enumeration</td>
-          <td style="text-align: right">≈ 4×</td>
-      </tr>
-      <tr>
-          <td><code>flareon2015_2</code></td>
-          <td style="text-align: right">7.76×</td>
-          <td>Upstream angr 10&rsquo;s Rust-backed claripy is slow on <code>min</code>/<code>max</code></td>
-          <td style="text-align: right">≈ 1.6× (vs the fork&rsquo;s Python engine)</td>
-      </tr>
-      <tr>
-          <td><code>flareon2015_10</code></td>
-          <td style="text-align: right">4.62×</td>
-          <td>Genuine: identical work, faster interpreter</td>
-          <td style="text-align: right">4.62×</td>
-      </tr>
-      <tr>
-          <td><code>sharif7_rev50</code></td>
-          <td style="text-align: right">4.46×</td>
-          <td>Genuine: near-identical work, faster interpreter</td>
-          <td style="text-align: right">4.46×</td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Bench</th>
+					<th style="text-align: right">As measured</th>
+					<th>Explanation</th>
+					<th style="text-align: right">Equal footing</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>ekopartyctf2016_rev250</code></td>
+					<td style="text-align: right">51.06×</td>
+					<td><code>getenv</code> modeling differs: Rust returns NULL, Python a symbolic pointer</td>
+					<td style="text-align: right">≈ 2.8×</td>
+			</tr>
+			<tr>
+					<td><code>cow_fork_scaling</code></td>
+					<td style="text-align: right">33.95×</td>
+					<td>Rust skips the symbolic return-address enumeration</td>
+					<td style="text-align: right">≈ 4×</td>
+			</tr>
+			<tr>
+					<td><code>flareon2015_2</code></td>
+					<td style="text-align: right">7.76×</td>
+					<td>Upstream angr 10&rsquo;s Rust-backed claripy is slow on <code>min</code>/<code>max</code></td>
+					<td style="text-align: right">≈ 1.6× (vs the fork&rsquo;s Python engine)</td>
+			</tr>
+			<tr>
+					<td><code>flareon2015_10</code></td>
+					<td style="text-align: right">4.62×</td>
+					<td>Genuine: identical work, faster interpreter</td>
+					<td style="text-align: right">4.62×</td>
+			</tr>
+			<tr>
+					<td><code>sharif7_rev50</code></td>
+					<td style="text-align: right">4.46×</td>
+					<td>Genuine: near-identical work, faster interpreter</td>
+					<td style="text-align: right">4.46×</td>
+			</tr>
+	</tbody>
 </table>
 <h2 id="lessons-learned">Lessons Learned<a hidden class="anchor" aria-hidden="true" href="#lessons-learned">#</a></h2>
 <p>A few lessons learned from this process:</p>

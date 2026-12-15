@@ -10,7 +10,7 @@
 <meta name="description" content="Using Claude to start to tackle the backlog of 140 issues in the Forge gnome extension, &#34;successfully&#34; fixing 33 bugs.">
 <meta name="author" content="Jonathan Crussell">
 <link rel="canonical" href="/post/forge/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.f9e97af24ce0a03563c4878d7aa7c6e4d1582b55c13992db01f85e1bf2c25c0f.css" integrity="sha256-&#43;el68kzgoDVjxIeNeqfG5NFYK1XBOZLbAfheG/LCXA8=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.77d85df25e38e3f0748cf697bb3707c30441b66d7c4a0e075ceb90a4683185fd.css" integrity="sha256-d9hd8l444/B0jPaXuzcHwwRBtm18Sg4HXOuQpGgxhf0=" rel="preload stylesheet" as="style">
 <link rel="icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -216,7 +216,7 @@
     <div class="post-description">
       Using Claude to start to tackle the backlog of 140 issues in the Forge gnome extension, &#34;successfully&#34; fixing 33 bugs.
     </div>
-    <div class="post-meta"><span title='2026-01-04 00:00:00 +0000 UTC'>January 4, 2026</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Jonathan Crussell</span>
+    <div class="post-meta"><span title='2026-01-04 00:00:00 +0000 UTC'>January 4, 2026</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Jonathan Crussell</span>
 
 </div>
   </header> 
@@ -263,146 +263,146 @@ does the &ldquo;fixed&rdquo; branch pass all the generated unit tests?</p>
 some progress. Based on Claude&rsquo;s assessment (which may be wrong) we have fixed
 33 issues:</p>
 <table>
-  <thead>
-      <tr>
-          <th>Issue</th>
-          <th>Title</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><a href="https://github.com/forge-ext/forge/issues/175">#175</a></td>
-          <td>bug: preview overlay stuck when arranging windows with the mouse</td>
-      </tr>
-      <tr>
-          <td><a href="https://github.com/forge-ext/forge/issues/224">#224</a></td>
-          <td>bug: gnome 44, alacritty, wayland =&gt; crash</td>
-      </tr>
-      <tr>
-          <td><a href="https://github.com/forge-ext/forge/issues/258">#258</a></td>
-          <td>bug: Focus is lost if a window is closed even if &lsquo;hover on focus&rsquo; is active</td>
-      </tr>
-      <tr>
-          <td><a href="https://github.com/forge-ext/forge/issues/260">#260</a></td>
-          <td>Blender does not resize properly when launched (or at any time)</td>
-      </tr>
-      <tr>
-          <td><a href="https://github.com/forge-ext/forge/issues/266">#266</a></td>
-          <td>Theme backup to &ldquo;~/undefined.bak&rdquo; and file permission bug on css-last-update change</td>
-      </tr>
-      <tr>
-          <td><a href="https://github.com/forge-ext/forge/issues/268">#268</a></td>
-          <td>bug: focus hint remains on workspace change</td>
-      </tr>
-      <tr>
-          <td><a href="https://github.com/forge-ext/forge/issues/271">#271</a></td>
-          <td>bug: Steam app is tilling but the size is overlaping.</td>
-      </tr>
-      <tr>
-          <td><a href="https://github.com/forge-ext/forge/issues/288">#288</a></td>
-          <td>bug: fix conflict with gnome default auto-maximize</td>
-      </tr>
-      <tr>
-          <td><a href="https://github.com/forge-ext/forge/issues/289">#289</a></td>
-          <td>bug: &ldquo;Always on top&rdquo; mode isn&rsquo;t playing well with fullscreen windows</td>
-      </tr>
-      <tr>
-          <td><a href="https://github.com/forge-ext/forge/issues/294">#294</a></td>
-          <td>bug: some windows cannot be tiled (neovide, blackbox so far)</td>
-      </tr>
-      <tr>
-          <td><a href="https://github.com/forge-ext/forge/issues/303">#303</a></td>
-          <td>bug: tab decorator disappears randomly</td>
-      </tr>
-      <tr>
-          <td><a href="https://github.com/forge-ext/forge/issues/309">#309</a></td>
-          <td>bug: Huge black (and/or white) empty window with XWayland Video Bridge running</td>
-      </tr>
-      <tr>
-          <td><a href="https://github.com/forge-ext/forge/issues/322">#322</a></td>
-          <td>bug: ddterm blinking if Forge enabled and others bug</td>
-      </tr>
-      <tr>
-          <td><a href="https://github.com/forge-ext/forge/issues/324">#324</a></td>
-          <td>bug: crashing when moving windows</td>
-      </tr>
-      <tr>
-          <td><a href="https://github.com/forge-ext/forge/issues/328">#328</a></td>
-          <td>bug: White Screen of death</td>
-      </tr>
-      <tr>
-          <td><a href="https://github.com/forge-ext/forge/issues/330">#330</a></td>
-          <td>bug: wrong height in 2x2</td>
-      </tr>
-      <tr>
-          <td><a href="https://github.com/forge-ext/forge/issues/351">#351</a></td>
-          <td>bug: window resizing, lagging on popups in brave</td>
-      </tr>
-      <tr>
-          <td><a href="https://github.com/forge-ext/forge/issues/354">#354</a></td>
-          <td>bug: Bug when swap windows with mouse</td>
-      </tr>
-      <tr>
-          <td><a href="https://github.com/forge-ext/forge/issues/374">#374</a></td>
-          <td>bug: mouse focus is moved position when changing workspace</td>
-      </tr>
-      <tr>
-          <td><a href="https://github.com/forge-ext/forge/issues/383">#383</a></td>
-          <td>bug: PIP not working on Firefox</td>
-      </tr>
-      <tr>
-          <td><a href="https://github.com/forge-ext/forge/issues/411">#411</a></td>
-          <td>bug: waydroid has gaps on the top and left side but no gap in right and bottom&hellip;</td>
-      </tr>
-      <tr>
-          <td><a href="https://github.com/forge-ext/forge/issues/415">#415</a></td>
-          <td>bug: an error occurred while loading this extension</td>
-      </tr>
-      <tr>
-          <td><a href="https://github.com/forge-ext/forge/issues/416">#416</a></td>
-          <td>Wayland display bug</td>
-      </tr>
-      <tr>
-          <td><a href="https://github.com/forge-ext/forge/issues/426">#426</a></td>
-          <td>bug: Google Chrome windows are always on top</td>
-      </tr>
-      <tr>
-          <td><a href="https://github.com/forge-ext/forge/issues/448">#448</a></td>
-          <td>bug: TypeError: cssRule.declarations is undefined</td>
-      </tr>
-      <tr>
-          <td><a href="https://github.com/forge-ext/forge/issues/453">#453</a></td>
-          <td>Bug: Wayland can&rsquo;t distinguish windows from same application</td>
-      </tr>
-      <tr>
-          <td><a href="https://github.com/forge-ext/forge/issues/454">#454</a></td>
-          <td>Bug: forge on over on steam</td>
-      </tr>
-      <tr>
-          <td><a href="https://github.com/forge-ext/forge/issues/461">#461</a></td>
-          <td>Bug: Window can be snapped to edge in Tiling mode</td>
-      </tr>
-      <tr>
-          <td><a href="https://github.com/forge-ext/forge/issues/469">#469</a></td>
-          <td>Bug: Always on Top break</td>
-      </tr>
-      <tr>
-          <td><a href="https://github.com/forge-ext/forge/issues/472">#472</a></td>
-          <td>Evolution email client window always floats</td>
-      </tr>
-      <tr>
-          <td><a href="https://github.com/forge-ext/forge/issues/480">#480</a></td>
-          <td>the tiling feature does not work with brave browser</td>
-      </tr>
-      <tr>
-          <td><a href="https://github.com/forge-ext/forge/issues/482">#482</a></td>
-          <td>Bug: Anki doesn&rsquo;t get tiled</td>
-      </tr>
-      <tr>
-          <td><a href="https://github.com/forge-ext/forge/issues/483">#483</a></td>
-          <td>Bug: Hover to Focus breaks Password Entering Dialog Boxes</td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Issue</th>
+					<th>Title</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="https://github.com/forge-ext/forge/issues/175">#175</a></td>
+					<td>bug: preview overlay stuck when arranging windows with the mouse</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/forge-ext/forge/issues/224">#224</a></td>
+					<td>bug: gnome 44, alacritty, wayland =&gt; crash</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/forge-ext/forge/issues/258">#258</a></td>
+					<td>bug: Focus is lost if a window is closed even if &lsquo;hover on focus&rsquo; is active</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/forge-ext/forge/issues/260">#260</a></td>
+					<td>Blender does not resize properly when launched (or at any time)</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/forge-ext/forge/issues/266">#266</a></td>
+					<td>Theme backup to &ldquo;~/undefined.bak&rdquo; and file permission bug on css-last-update change</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/forge-ext/forge/issues/268">#268</a></td>
+					<td>bug: focus hint remains on workspace change</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/forge-ext/forge/issues/271">#271</a></td>
+					<td>bug: Steam app is tilling but the size is overlaping.</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/forge-ext/forge/issues/288">#288</a></td>
+					<td>bug: fix conflict with gnome default auto-maximize</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/forge-ext/forge/issues/289">#289</a></td>
+					<td>bug: &ldquo;Always on top&rdquo; mode isn&rsquo;t playing well with fullscreen windows</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/forge-ext/forge/issues/294">#294</a></td>
+					<td>bug: some windows cannot be tiled (neovide, blackbox so far)</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/forge-ext/forge/issues/303">#303</a></td>
+					<td>bug: tab decorator disappears randomly</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/forge-ext/forge/issues/309">#309</a></td>
+					<td>bug: Huge black (and/or white) empty window with XWayland Video Bridge running</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/forge-ext/forge/issues/322">#322</a></td>
+					<td>bug: ddterm blinking if Forge enabled and others bug</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/forge-ext/forge/issues/324">#324</a></td>
+					<td>bug: crashing when moving windows</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/forge-ext/forge/issues/328">#328</a></td>
+					<td>bug: White Screen of death</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/forge-ext/forge/issues/330">#330</a></td>
+					<td>bug: wrong height in 2x2</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/forge-ext/forge/issues/351">#351</a></td>
+					<td>bug: window resizing, lagging on popups in brave</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/forge-ext/forge/issues/354">#354</a></td>
+					<td>bug: Bug when swap windows with mouse</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/forge-ext/forge/issues/374">#374</a></td>
+					<td>bug: mouse focus is moved position when changing workspace</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/forge-ext/forge/issues/383">#383</a></td>
+					<td>bug: PIP not working on Firefox</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/forge-ext/forge/issues/411">#411</a></td>
+					<td>bug: waydroid has gaps on the top and left side but no gap in right and bottom&hellip;</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/forge-ext/forge/issues/415">#415</a></td>
+					<td>bug: an error occurred while loading this extension</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/forge-ext/forge/issues/416">#416</a></td>
+					<td>Wayland display bug</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/forge-ext/forge/issues/426">#426</a></td>
+					<td>bug: Google Chrome windows are always on top</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/forge-ext/forge/issues/448">#448</a></td>
+					<td>bug: TypeError: cssRule.declarations is undefined</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/forge-ext/forge/issues/453">#453</a></td>
+					<td>Bug: Wayland can&rsquo;t distinguish windows from same application</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/forge-ext/forge/issues/454">#454</a></td>
+					<td>Bug: forge on over on steam</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/forge-ext/forge/issues/461">#461</a></td>
+					<td>Bug: Window can be snapped to edge in Tiling mode</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/forge-ext/forge/issues/469">#469</a></td>
+					<td>Bug: Always on Top break</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/forge-ext/forge/issues/472">#472</a></td>
+					<td>Evolution email client window always floats</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/forge-ext/forge/issues/480">#480</a></td>
+					<td>the tiling feature does not work with brave browser</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/forge-ext/forge/issues/482">#482</a></td>
+					<td>Bug: Anki doesn&rsquo;t get tiled</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/forge-ext/forge/issues/483">#483</a></td>
+					<td>Bug: Hover to Focus breaks Password Entering Dialog Boxes</td>
+			</tr>
+	</tbody>
 </table>
 <h2 id="conclusion">Conclusion<a hidden class="anchor" aria-hidden="true" href="#conclusion">#</a></h2>
 <p>So far, this seems like it might be worthwhile. I do not trust that Claude has

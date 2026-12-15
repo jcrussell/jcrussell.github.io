@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Understanding Livermore&#39;s Budget | Jonathan Crussell</title>
+<meta name="keywords" content="ai, go, automation, urbanism">
+<meta name="description" content="Turning Livermore&#39;s budget PDFs into an interactive Sankey with Claude.">
+<meta name="author" content="Jonathan Crussell">
+<link rel="canonical" href="/post/understanding-livermores-budget/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.77d85df25e38e3f0748cf697bb3707c30441b66d7c4a0e075ceb90a4683185fd.css" integrity="sha256-d9hd8l444/B0jPaXuzcHwwRBtm18Sg4HXOuQpGgxhf0=" rel="preload stylesheet" as="style">
+<link rel="icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="mask-icon" href="/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="/post/understanding-livermores-budget/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="/post/understanding-livermores-budget/">
+  <meta property="og:site_name" content="Jonathan Crussell">
+  <meta property="og:title" content="Understanding Livermore&#39;s Budget">
+  <meta property="og:description" content="Turning Livermore&#39;s budget PDFs into an interactive Sankey with Claude.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="post">
+    <meta property="article:published_time" content="2026-12-14T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-12-14T00:00:00+00:00">
+    <meta property="article:tag" content="AI">
+    <meta property="article:tag" content="Go">
+    <meta property="article:tag" content="Automation">
+    <meta property="article:tag" content="Urbanism">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Understanding Livermore&#39;s Budget">
+<meta name="twitter:description" content="Turning Livermore&#39;s budget PDFs into an interactive Sankey with Claude.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Posts",
+      "item": "/post/"
+    }
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Understanding Livermore's Budget",
+      "item": "/post/understanding-livermores-budget/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Understanding Livermore's Budget",
+  "name": "Understanding Livermore\u0027s Budget",
+  "description": "Turning Livermore's budget PDFs into an interactive Sankey with Claude.",
+  "keywords": [
+    "ai", "go", "automation", "urbanism"
+  ],
+  "articleBody": "Introduction While working on a CLI tool (Solvent Streets) to measure the financial solvency of cities based on pavement area, I became curious about the revenue and expenses for the city where I live (Livermore, CA). Fortunately, Livermore provides in-depth budget books that are filled with tons of useful information. Unfortunately, they are PDFs with hundreds of pages, which makes it hard to relate information across tables, and there is no interactivity. No problem, I thought: Claude will figure it out.\nThe tool I wanted would extract budget information from the PDFs and display the revenue and expenditures in a Sankey diagram. Something like what USAFacts publishes for the federal budget, but just for Livermore. The Sankey would make it easy to see how Livermore raises revenue and how it spends it.\nBootstrapping This seemed like a relatively simple project: I gave Claude access to the PDFs, explained the premise, and told it that if it needed to write a lot of code, it should follow my Go CLI conventions (byob-go-cli).\nTo parse the PDFs, I initially tried xberg but abandoned it for a simple script based on poppler after finding that our xberg-based extraction was garbling data.\nThe initial Sankey came together fairly quickly. I probably should have stopped there, but code is cheap, and think of all the other data in the PDFs and the neat visualizations that we could make! It will just take a few more sessions…\nWhat Went Wrong I did not have much time for oversight while adding data sources and visualizations, so I mostly let Claude pick what to do next and hoped that it was on the right track based on our initial bootstrapping.\nDuring a check-in, I noticed that the comments were getting unruly. Every comment became a novel describing the evolution of every function or module. While that level of detail might be useful when there are corner cases or legacy support to work around, it was useless in this project. Worse, when Claude would review the diffs for bugs, it would frequently find mistakes in the comments or that the comments disagreed with the code they described. These mistakes and disagreements then cost additional tokens to fix. I tried several approaches to get Claude back on the right track: Can we have agents rewrite files in place with condensed comments? Can we use subagents to rewrite individual comments? I ran a few experiments, and rewriting comments introduced new errors and would have cost a lot of tokens. At one point, I considered deleting all comments and starting with just the code. Eventually, I added a rule to AGENTS.md to say that comments should reflect what the code does now and then did an aggressive prune of most of the narration, relying on git to archive the old comments if we ended up needing them. This deleted about 10k lines of comments (from 24k to 14k).\nSeparately, while skimming the output from a session, I noticed that Claude was building JavaScript checks to re-validate the data Go produced. This could have made sense if we did not control everything from one repo. Claude committed several “golden” files from Go outputs that then needed to validate correctly in JavaScript. Every time it made a change, it had to regenerate the “golden” file and update tests. I had Claude rip out all of that code and instead define a JSON schema for the data crossing the Go/JavaScript divide. This machine-checkable “contract” is much more effective than the Markdown prose it initially wrote to define the output “contract”. I also spent several sessions working on the separation of concerns between Go and JavaScript, ensuring that Go did all the data processing and verification while the JavaScript presented the output.\nLastly, Claude got a bit overzealous with testing. At one point, there were over 78k lines of Go and JavaScript tests against 47k lines of Go code. I wrote before about how AI might enable us to test code as thoroughly as SQLite does, but that seems like overkill for a rapidly changing proof of concept with no users. The tests were also slowing down CI and likely wasting compute. I introduced a few new repo conventions, including testing the mechanism and not the implementation, pruning tests that do not call application code, and dropping end-to-end tests in disguise. This removed almost 11k lines of tests. In the future, I will aim to plan how code will be tested early in the development cycle.\nGetting Back on Track Around the time of the testing prune, I realized that I would need to provide a lot more oversight to get this project into a usable state. Instead of letting Claude drive the development, I looked at the generated site and gave it long lists of things that I did not like or found confusing. This helped focus the development cycles, and the site quickly became more usable. The charts got easier to understand and more interactive. Introductory text shrank so that the page did not bury the lede. Caveats, which had been scattered across every page, were given a dedicated page.\nGallery Despite these challenges, I am happy with how the site turned out. You can browse the live site if you want to judge for yourself. There is an interactive Sankey diagram:\nInteractive Sankey of Livermore’s FY2026-27 budget.\nMost of the interactivity is built to help keep the diagram from getting overwhelming as you expand sections. Hovering highlights the inputs and outputs while showing where the information came from:\nHovering highlights a node’s inputs and outputs and shows where the figure came from.\nThere are simpler pages that show revenue and expenditures:\nRevenue and expenditure summary.\nThere are also per-department breakdowns:\nPer-department breakdown.\nBudget Bugs Given how long and dense budget books are, it is unsurprising to me that Claude found bugs in the reported numbers. Specifically, on page 63, the budget book says the FY2026-27 Services \u0026 Supplies for Internal Service Funds cost $16,796,010 for a total of $26,544,515, but four other pages (71, 179, 201, 205) list the total as $26,294,515, a $250,000 difference. In total, Claude found six bugs where the city’s financial documents disagree, which are recorded on the caveats page.\nClaude found other bugs, typos, and nits beyond disagreements. For example, on page 136 of the Annual Comprehensive Financial Report, the 10-year history repeats two of the 2022 values in the 2023 column.\nConclusion This project has helped me understand Livermore’s budget a little better. It is interesting to see the sources of revenue and how that revenue is spent. There is a lot of cleanup to do on the site, including the visualizations. Having Claude “look” at the pages that it created has been helpful for fixing issues with the existing charts. I will likely have Claude brainstorm options for new visualizations in the near future. Hopefully it does not suggest a pie chart.\nLinks Site Repo Solvent Streets Livermore budget books ",
+  "wordCount" : "1164",
+  "inLanguage": "en",
+  "datePublished": "2026-12-14T00:00:00Z",
+  "dateModified": "2026-12-14T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "Jonathan Crussell"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "/post/understanding-livermores-budget/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jonathan Crussell",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="/" accesskey="h" title="Jonathan Crussell (Alt + H)">Jonathan Crussell</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="/" title="Home">
+                    <span>Home</span>
+                </a>
+            </li>
+            <li>
+                <a href="/publication/" title="Publications">
+                    <span>Publications</span>
+                </a>
+            </li>
+            <li>
+                <a href="/project/" title="Projects">
+                    <span>Projects</span>
+                </a>
+            </li>
+            <li>
+                <a href="/post/" title="Posts">
+                    <span>Posts</span>
+                </a>
+            </li>
+            <li>
+                <a href="/tags/" title="Tags">
+                    <span>Tags</span>
+                </a>
+            </li>
+            <li>
+                <a href="/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      Understanding Livermore&#39;s Budget
+    </h1>
+    <div class="post-description">
+      Turning Livermore&#39;s budget PDFs into an interactive Sankey with Claude.
+    </div>
+    <div class="post-meta"><span title='2026-12-14 00:00:00 +0000 UTC'>December 14, 2026</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Jonathan Crussell</span>
+
+</div>
+  </header> 
+  <div class="post-content"><h2 id="introduction">Introduction<a hidden class="anchor" aria-hidden="true" href="#introduction">#</a></h2>
+<p>While working on a CLI tool (<a href="/post/solvent-streets/">Solvent Streets</a>) to
+measure the financial solvency of cities based on pavement area, I became
+curious about the revenue and expenses for the city where I live (Livermore,
+CA). Fortunately, Livermore provides in-depth <a href="https://www.livermoreca.gov/departments/administrative-services/finance/budget">budget
+books</a>
+that are filled with tons of useful information. Unfortunately, they are PDFs
+with hundreds of pages, which makes it hard to relate information across
+tables, and there is no interactivity. No problem, I thought: Claude will
+figure it out.</p>
+<p>The tool I wanted would extract budget information from the PDFs and display
+the revenue and expenditures in a <a href="https://en.wikipedia.org/wiki/Sankey_diagram">Sankey
+diagram</a>. Something like what
+<a href="https://usafacts.org/articles/this-chart-tells-you-everything-you-want-to-know-about-government-spending/">USAFacts
+publishes</a>
+for the federal budget, but just for Livermore. The Sankey would make it easy
+to see how Livermore raises revenue and how it spends it.</p>
+<h2 id="bootstrapping">Bootstrapping<a hidden class="anchor" aria-hidden="true" href="#bootstrapping">#</a></h2>
+<p>This seemed like a relatively simple project: I gave Claude access to the PDFs,
+explained the premise, and told it that if it needed to write a lot of code, it
+should follow my Go CLI conventions
+(<a href="https://github.com/jcrussell/byob-go-cli">byob-go-cli</a>).</p>
+<p>To parse the PDFs, I initially tried <a href="https://github.com/xberg-io/xberg">xberg</a>
+but abandoned it for a simple script based on
+<a href="https://poppler.freedesktop.org/">poppler</a> after finding that our xberg-based
+extraction was garbling data.</p>
+<p>The initial Sankey came together fairly quickly. I probably should have stopped
+there, but code is cheap, and think of all the other data in the PDFs and the
+neat visualizations that we could make! It will just take a few more
+sessions&hellip;</p>
+<h2 id="what-went-wrong">What Went Wrong<a hidden class="anchor" aria-hidden="true" href="#what-went-wrong">#</a></h2>
+<p>I did not have much time for oversight while adding data sources and
+visualizations, so I mostly let Claude pick what to do next and hoped that it
+was on the right track based on our initial bootstrapping.</p>
+<p>During a check-in, I noticed that the comments were getting unruly. Every
+comment became a novel describing the evolution of every function or module.
+While that level of detail might be useful when there are corner cases or
+legacy support to work around, it was useless in this project. Worse, when
+Claude would review the diffs for bugs, it would frequently find mistakes in
+the comments or that the comments disagreed with the code they described. These
+mistakes and disagreements then cost additional tokens to fix. I tried several
+approaches to get Claude back on the right track: Can we have agents rewrite
+files in place with condensed comments? Can we use subagents to rewrite
+individual comments? I ran a few experiments, and rewriting comments introduced
+new errors and would have cost a lot of tokens. At one point, I considered
+deleting all comments and starting with just the code. Eventually, I added a
+rule to <code>AGENTS.md</code> to say that comments should reflect what the code does now
+and then did an aggressive prune of most of the narration, relying on git to
+archive the old comments if we ended up needing them. This deleted about 10k
+lines of comments (from 24k to 14k).</p>
+<p>Separately, while skimming the output from a session, I noticed that Claude was
+building JavaScript checks to re-validate the data Go produced. This could have
+made sense if we did not control everything from one repo. Claude committed
+several &ldquo;golden&rdquo; files from Go outputs that then needed to validate correctly
+in JavaScript. Every time it made a change, it had to regenerate the &ldquo;golden&rdquo;
+file and update tests. I had Claude rip out all of that code and instead define
+a JSON schema for the data crossing the Go/JavaScript divide. This
+machine-checkable &ldquo;contract&rdquo; is much more effective than the Markdown prose it
+initially wrote to define the output &ldquo;contract&rdquo;. I also spent several sessions
+working on the separation of concerns between Go and JavaScript, ensuring that
+Go did all the data processing and verification while the JavaScript presented
+the output.</p>
+<p>Lastly, Claude got a bit overzealous with testing. At one point, there were
+over 78k lines of Go and JavaScript tests against 47k lines of Go code. I wrote
+<a href="/post/ai-for-testing/">before</a> about how AI might enable us to test code as
+thoroughly as SQLite does, but that seems like overkill for a rapidly changing
+proof of concept with no users. The tests were also slowing down CI and likely
+wasting compute. I introduced a few new repo conventions, including testing the
+mechanism and not the implementation, pruning tests that do not call
+application code, and dropping end-to-end tests in disguise. This removed
+almost 11k lines of tests. In the future, I will aim to plan how code will be
+tested early in the development cycle.</p>
+<h2 id="getting-back-on-track">Getting Back on Track<a hidden class="anchor" aria-hidden="true" href="#getting-back-on-track">#</a></h2>
+<p>Around the time of the testing prune, I realized that I would need to provide a
+lot more oversight to get this project into a usable state. Instead of letting
+Claude drive the development, I looked at the generated site and gave it long
+lists of things that I did not like or found confusing. This helped focus the
+development cycles, and the site quickly became more usable. The charts got
+easier to understand and more interactive. Introductory text shrank so that the
+page did not bury the lede. Caveats, which had been scattered across every
+page, were given a dedicated page.</p>
+<h2 id="gallery">Gallery<a hidden class="anchor" aria-hidden="true" href="#gallery">#</a></h2>
+<p>Despite these challenges, I am happy with how the site turned out. You can
+browse the <a href="https://joncrussell.com/livermore-budget/">live site</a> if you want
+to judge for yourself. There is an interactive Sankey diagram:</p>
+<figure class="align-center ">
+    <img loading="lazy" src="/img/livermore-budget-sankey.png#center"
+         alt="Interactive Sankey of Livermore&rsquo;s FY2026-27 budget."/> <figcaption>
+            <p>Interactive Sankey of Livermore&rsquo;s FY2026-27 budget.</p>
+        </figcaption>
+</figure>
+
+<p>Most of the interactivity is built to help keep the diagram from getting
+overwhelming as you expand sections. Hovering highlights the inputs and outputs
+while showing where the information came from:</p>
+<figure class="align-center ">
+    <img loading="lazy" src="/img/livermore-budget-sankey2.png#center"
+         alt="Hovering highlights a node&rsquo;s inputs and outputs and shows where the figure came from."/> <figcaption>
+            <p>Hovering highlights a node&rsquo;s inputs and outputs and shows where the figure came from.</p>
+        </figcaption>
+</figure>
+
+<p>There are simpler pages that show revenue and expenditures:</p>
+<figure class="align-center ">
+    <img loading="lazy" src="/img/livermore-budget-summary.png#center"
+         alt="Revenue and expenditure summary."/> <figcaption>
+            <p>Revenue and expenditure summary.</p>
+        </figcaption>
+</figure>
+
+<p>There are also per-department breakdowns:</p>
+<figure class="align-center ">
+    <img loading="lazy" src="/img/livermore-budget-depts.png#center"
+         alt="Per-department breakdown."/> <figcaption>
+            <p>Per-department breakdown.</p>
+        </figcaption>
+</figure>
+
+<h2 id="budget-bugs">Budget Bugs<a hidden class="anchor" aria-hidden="true" href="#budget-bugs">#</a></h2>
+<p>Given how long and dense budget books are, it is unsurprising to me that Claude
+found bugs in the reported numbers. Specifically, on page
+<a href="https://www.livermoreca.gov/home/showpublisheddocument/12813#page=67">63</a>, the
+budget book says the FY2026-27 Services &amp; Supplies for Internal Service Funds
+cost $16,796,010 for a total of $26,544,515, but four other pages
+(<a href="https://www.livermoreca.gov/home/showpublisheddocument/12813#page=75">71</a>,
+<a href="https://www.livermoreca.gov/home/showpublisheddocument/12813#page=183">179</a>,
+<a href="https://www.livermoreca.gov/home/showpublisheddocument/12813#page=205">201</a>,
+<a href="https://www.livermoreca.gov/home/showpublisheddocument/12813#page=209">205</a>)
+list the total as $26,294,515, a $250,000 difference. In total, Claude found
+six bugs where the city&rsquo;s financial documents disagree, which are recorded on
+the <a href="https://joncrussell.com/livermore-budget/caveats.html">caveats</a> page.</p>
+<p>Claude found other bugs, typos, and nits beyond disagreements. For example, on
+page
+<a href="https://www.livermoreca.gov/home/showpublisheddocument/13545#page=169">136</a> of
+the <a href="https://www.livermoreca.gov/home/showpublisheddocument/13545">Annual Comprehensive Financial
+Report</a>, the
+10-year history repeats two of the 2022 values in the 2023 column.</p>
+<h2 id="conclusion">Conclusion<a hidden class="anchor" aria-hidden="true" href="#conclusion">#</a></h2>
+<p>This project has helped me understand Livermore&rsquo;s budget a little better. It is
+interesting to see the sources of revenue and how that revenue is spent. There
+is a lot of cleanup to do on the site, including the visualizations. Having
+Claude &ldquo;look&rdquo; at the pages that it created has been helpful for fixing issues
+with the existing charts. I will likely have Claude brainstorm options for new
+visualizations in the near future. Hopefully it does not suggest a <a href="https://search.r-project.org/R/refmans/graphics/html/pie.html#:~:text=Note">pie
+chart</a>.</p>
+<h2 id="links">Links<a hidden class="anchor" aria-hidden="true" href="#links">#</a></h2>
+<ul>
+<li><a href="https://joncrussell.com/livermore-budget/">Site</a></li>
+<li><a href="https://github.com/jcrussell/livermore-budget">Repo</a></li>
+<li><a href="/post/solvent-streets/">Solvent Streets</a></li>
+<li><a href="https://www.livermoreca.gov/departments/administrative-services/finance/budget">Livermore budget books</a></li>
+</ul>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="/tags/ai/">AI</a></li>
+      <li><a href="/tags/go/">Go</a></li>
+      <li><a href="/tags/automation/">Automation</a></li>
+      <li><a href="/tags/urbanism/">Urbanism</a></li>
+    </ul>
+
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>© 2020-2026</span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copy';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'copied!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+</body>
+
+</html>

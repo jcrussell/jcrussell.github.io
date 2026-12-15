@@ -4,23 +4,37 @@
     <title>Tags on Jonathan Crussell</title>
     <link>/tags/</link>
     <description>Recent content in Tags on Jonathan Crussell</description>
-    <generator>Hugo -- 0.153.5</generator>
+    <generator>Hugo -- 0.172.3</generator>
     <language>en-us</language>
     <copyright>2020-2026</copyright>
-    <lastBuildDate>Wed, 14 Oct 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="/tags/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>AI</title>
       <link>/tags/ai/</link>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
       <guid>/tags/ai/</guid>
       <description></description>
     </item>
     <item>
       <title>Automation</title>
       <link>/tags/automation/</link>
-      <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
       <guid>/tags/automation/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Go</title>
+      <link>/tags/go/</link>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>/tags/go/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Urbanism</title>
+      <link>/tags/urbanism/</link>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>/tags/urbanism/</guid>
       <description></description>
     </item>
     <item>
@@ -56,20 +70,6 @@
       <link>/tags/window-manager/</link>
       <pubDate>Sun, 12 Jul 2026 00:00:00 +0000</pubDate>
       <guid>/tags/window-manager/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Go</title>
-      <link>/tags/go/</link>
-      <pubDate>Fri, 19 Jun 2026 00:00:00 +0000</pubDate>
-      <guid>/tags/go/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Urbanism</title>
-      <link>/tags/urbanism/</link>
-      <pubDate>Fri, 19 Jun 2026 00:00:00 +0000</pubDate>
-      <guid>/tags/urbanism/</guid>
       <description></description>
     </item>
     <item>
