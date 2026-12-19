@@ -7,8 +7,15 @@
     <generator>Hugo -- 0.172.3</generator>
     <language>en-us</language>
     <copyright>2020-2026</copyright>
-    <lastBuildDate>Mon, 14 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="/tags/go/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>solvent-streets</title>
+      <link>/project/solvent-streets/</link>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>/project/solvent-streets/</guid>
+      <description>Measure a city&amp;#39;s pavement and forecast its maintenance cost.</description>
+    </item>
     <item>
       <title>Understanding Livermore&#39;s Budget</title>
       <link>/post/understanding-livermores-budget/</link>
