@@ -3,13 +3,37 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>/tags/ai/</loc>
-    <lastmod>2026-12-18T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-26T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/tags/automation/</loc>
-    <lastmod>2026-12-18T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-26T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/categories/</loc>
-    <lastmod>2026-12-18T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-26T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>/post/forge-year-in-review/</loc>
+    <lastmod>2026-12-26T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>/tags/gnome/</loc>
+    <lastmod>2026-12-26T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>/</loc>
+    <lastmod>2026-12-26T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>/categories/posts/</loc>
+    <lastmod>2026-12-26T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>/post/</loc>
+    <lastmod>2026-12-26T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>/tags/</loc>
+    <lastmod>2026-12-26T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>/tags/testing/</loc>
+    <lastmod>2026-12-26T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>/tags/window-manager/</loc>
+    <lastmod>2026-12-26T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/tags/data-visualization/</loc>
     <lastmod>2026-12-18T00:00:00+00:00</lastmod>
@@ -17,13 +41,7 @@
     <loc>/project/forge/</loc>
     <lastmod>2026-12-18T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/tags/gnome/</loc>
-    <lastmod>2026-12-18T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>/tags/go/</loc>
-    <lastmod>2026-12-18T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/</loc>
     <lastmod>2026-12-18T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/categories/projects/</loc>
@@ -35,23 +53,8 @@
     <loc>/project/solvent-streets/</loc>
     <lastmod>2026-12-18T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/tags/</loc>
-    <lastmod>2026-12-18T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/tags/testing/</loc>
-    <lastmod>2026-12-18T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>/tags/urbanism/</loc>
     <lastmod>2026-12-18T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/tags/window-manager/</loc>
-    <lastmod>2026-12-18T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/categories/posts/</loc>
-    <lastmod>2026-12-14T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/post/</loc>
-    <lastmod>2026-12-14T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/post/understanding-livermores-budget/</loc>
     <lastmod>2026-12-14T00:00:00+00:00</lastmod>

@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Forge Year in Review | Jonathan Crussell</title>
+<meta name="keywords" content="gnome, window-manager, ai, testing, automation">
+<meta name="description" content="A year of using Claude to fix, test, and refactor Forge, a tiling window manager for GNOME.">
+<meta name="author" content="Jonathan Crussell">
+<link rel="canonical" href="/post/forge-year-in-review/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.64b4b3d6025e08ce253ae41c667261b131c838ccc708223031eb9ef6f17fcef3.css" integrity="sha256-ZLSz1gJeCM4lOuQcZnJhsTHIOMzHCCIwMeue9vF/zvM=" rel="preload stylesheet" as="style">
+<link rel="icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="mask-icon" href="/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="/post/forge-year-in-review/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="/post/forge-year-in-review/">
+  <meta property="og:site_name" content="Jonathan Crussell">
+  <meta property="og:title" content="Forge Year in Review">
+  <meta property="og:description" content="A year of using Claude to fix, test, and refactor Forge, a tiling window manager for GNOME.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="post">
+    <meta property="article:published_time" content="2026-12-26T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-12-26T00:00:00+00:00">
+    <meta property="article:tag" content="GNOME">
+    <meta property="article:tag" content="Window Manager">
+    <meta property="article:tag" content="AI">
+    <meta property="article:tag" content="Testing">
+    <meta property="article:tag" content="Automation">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Forge Year in Review">
+<meta name="twitter:description" content="A year of using Claude to fix, test, and refactor Forge, a tiling window manager for GNOME.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Posts",
+      "item": "/post/"
+    }
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Forge Year in Review",
+      "item": "/post/forge-year-in-review/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Forge Year in Review",
+  "name": "Forge Year in Review",
+  "description": "A year of using Claude to fix, test, and refactor Forge, a tiling window manager for GNOME.",
+  "keywords": [
+    "gnome", "window-manager", "ai", "testing", "automation"
+  ],
+  "articleBody": "Recap For the last year, I have been working on Forge, a tiling window manager for GNOME, using Claude. This project started for personal use: I wanted to use a tiling window manager within GNOME, tried a few options, and liked Forge the most but found it a bit too buggy for me. The project has been looking for a new maintainer for several years and has accumulated many open issues. Having just built a project from scratch with Claude, I was curious to experiment with how to use Claude to navigate an existing code base.\nThe first weeks included two parallel efforts: triaging and fixing the open issues, while also building a comprehensive test suite for the upstream repo. My idea was to use the test suite branch to determine if Claude broke any functionality while fixing bugs. It was also interesting to see Claude find bugs during testing. After exhausting all the issues that could be fixed with minor modifications, I had Claude merge the two branches and submitted a PR, a cringe-worthy +13k LoC (mostly tests but still, too much for a single PR).\nThe PR helped me better understand that the bottleneck for Forge was not patches, it was testing. Specifically, when I split the tests out into a standalone PR, @jmmaranan replied:\nBut again, we can include this mock testing harness on the core - but nothing can substitute running the harness on the real thing that pre-AI we do manually.\nIf every patch requires building from source and a checklist of actions to manually perform, it is no wonder that PRs might sit open. Automating this testing seemed like an interesting challenge to tackle with Claude and, by early February, I had a proof-of-concept of end-to-end testing running in GitHub CI. Around this point, my fork of Forge was stable, and my interests shifted to other projects.\nIn June, I picked this project up again and end-to-end testing was my top priority. Fortunately, sandboxing had come a long way and I felt comfortable letting Claude “play” with containers until it got the end-to-end testing into a stable state.\nWith the testing infrastructure in place, I then turned my attention to bug hunting. In July, I wrote about auditing the extension for bugs repeatedly over a five week period and addressing over 140 bugs. There seemed to be no end to the bugs, even though the extension was stable during daily use (to the point where I started publishing beta releases, e.g., v49-90-beta.2).\nFast Forward I took another break from Forge development, until mid-October, to focus on other projects. I wanted to merge the code upstream but after checking the GNOME extensions AI policy, I was sufficiently deterred. I have read a lot of Claude’s changes over the many months of working on the extension but I was not confident that it would pass their review process. Instead, I decided to see if there was an end to the bugs that Claude could uncover and fix.\nIn November, I decided it was time to cut a release. The first beta releases had been under the upstream version pattern (vXY-ZZ) where XY corresponds to the GNOME version and ZZ is assigned when the extension is uploaded to GNOME. I decided to break from this pattern and publish releases using calendar versioning. I also decided to publish the extension under its own identifier since it felt odd to use the upstream one still. v2026.11.0 is the first release under the new paradigm.\nOne of the more recent developments for testing the extension is using waves of Sonnet agents as testers. Specifically, I had subagents drive the existing programmatic access that the testing infrastructure uses and then let the subagent compare the resulting state against its expectations. Somewhat like an MCP for Forge. Since Sonnet is multimodal, it can even “look” at screenshots to “see” what went wrong. This approach discovered 54 bugs in about a week, from late November to 1 December, even after all my other efforts to identify bugs.\nSince late May, I have been using Beads to track the issues on this project. Initially, I was syncing the Beads to DoltHub but switched over to using the Git repo itself in November. The beads database is a goldmine for retrospective bug analysis. After chasing bugs for months, I was interested in common themes across bugs that we could address as a bug class instead of individual bugs. A repeated pattern that Claude identified was multiple writers of the same state from different parts of the code. This inevitably leads to subtle bugs where state does not get updated in the same ways at each write. This motivated a refactor to extract out single owners of each piece of state managed by Forge.\nHere is what the database looks like, week by week:\nBugs found and closed each week, including bugs in the tests and CI. The spikes are from importing the GitHub issues, audit campaigns, fuzzing campaigns, and refactoring. I decided to run an experimental refactor first and planned out a phased implementation with Claude. I was not sure what model would be the most effective at not introducing bugs while moving code so I decided to use Fable. To speed things up near the end, I switched to Opus writing the code and Fable reviewing it. This took a few weeks to run as I would fit in a phase when I had spare tokens. When the plan completed, it produced a report for what it had done with the following recommendation (condensed and paraphrased):\nDo not keep the line as a line. Port the pieces that stand alone:\nOne owner for every timer. One record for everything Forge remembers about a window. A table of what changing each setting does, with a test that fails if a setting is missing. Separate modules for the tile size arithmetic and for the rules on which windows float. A check that the mocks in the unit tests behave like the real GNOME Shell. A gate that fails any test that logs an error. The report also credited the experimental refactor with finding around twenty real bugs.\nFrom the report, I had Claude carve out the pieces worth keeping into a new branch. This process repeated a few times as I asked Claude in new sessions if we had actually carved out everything that we wanted to keep and it identified other useful things. From there, we fixed bugs identified by the refactoring itself (i.e., in main). Then, we audited for additional refactors in the same theme to implement. To cap off the branch, we audited and updated the documentation.\nTo test that the refactor did not break anything, I had Claude flesh out the end-to-end suite. I wanted to see whether the same suite would pass on both main and the refactor branch. Of course, during this effort, Claude discovered new bugs in main, the refactor, and even the end-to-end test infrastructure. After iterating for a few days using /goal, Claude had developed a bloated test suite of 614 tests that took about 40 minutes to run on my local machine. I had Claude convert any tests that did not require GNOME into unit tests and distill the rest down to fit within a reasonable CI runtime. The new suite has already merged to main, albeit with 24 known failures. The refactor cuts the known failures on the same suite to six.\nHere is what the whole year looks like, one row per file:\nEach row is a file, from its first line to its last. Highlights show that week’s edits. The code doubled in 2026, from 8,048 to 17,563 lines. The tests went from zero to 74,663 lines. Forge in 2027 My first priority in 2027 is to merge the refactor PR. I will merge it early after the v2027.1.0 release to give it plenty of time to soak before the v2027.2.0 release. I plan to do lots of testing using Sonnet testers and use it myself for several weeks. If everything goes smoothly, I will probably spend a few sessions on bug fixes from the backlog. If not, those will have to wait until the following month.\nThe refactor touches 365 files over 148 commits. Most of the growth is unit tests; the production code barely grew:\nArea Added Removed Net Production code 3,911 3,887 +24 Unit tests and mocks 12,557 4,497 +8,060 E2E tests 174 1,462 −1,288 Docs 1,250 1,005 +245 Tooling and config 473 22 +451 Icons 0 133 −133 Total 18,365 11,006 +7,359 It also fixes 61 bugs:\nPriority Bugs Examples P2: visible misbehavior 8 Swapping a fullscreen window blew its neighbor up to full screen. A window opened during an edge resize shrank to a few pixels. Swap and move did nothing next to a minimized window. P3: narrow or latent 45 A throw while drawing one group’s title bars stopped every window from being placed. A tabbed group left with one window by a send to another workspace kept its title bar. P4: minor 8 Equal tiles differed by a pixel or two. Total 61 60 in Forge, 1 in the end-to-end test tooling I am not sure there will ever be a point where Forge is bug free. It is certainly more stable than when I first started working on it. It has been a fun project to experiment with Claude and I have learned a lot about testing and squashing bugs. I am glad to have a tiling window manager again and excited to see others starting to use the fork too. Thanks to @jmmaranan for laying the groundwork!\nLinks Repo Latest release Refactor PR ",
+  "wordCount" : "1619",
+  "inLanguage": "en",
+  "datePublished": "2026-12-26T00:00:00Z",
+  "dateModified": "2026-12-26T00:00:00Z",
+  "author":{
+    "@type": "Person",
+    "name": "Jonathan Crussell"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "/post/forge-year-in-review/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Jonathan Crussell",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="/" accesskey="h" title="Jonathan Crussell (Alt + H)">Jonathan Crussell</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="/" title="Home">
+                    <span>Home</span>
+                </a>
+            </li>
+            <li>
+                <a href="/publication/" title="Publications">
+                    <span>Publications</span>
+                </a>
+            </li>
+            <li>
+                <a href="/project/" title="Projects">
+                    <span>Projects</span>
+                </a>
+            </li>
+            <li>
+                <a href="/post/" title="Posts">
+                    <span>Posts</span>
+                </a>
+            </li>
+            <li>
+                <a href="/tags/" title="Tags">
+                    <span>Tags</span>
+                </a>
+            </li>
+            <li>
+                <a href="/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      Forge Year in Review
+    </h1>
+    <div class="post-description">
+      A year of using Claude to fix, test, and refactor Forge, a tiling window manager for GNOME.
+    </div>
+    <div class="post-meta"><span title='2026-12-26 00:00:00 +0000 UTC'>December 26, 2026</span>&nbsp;·&nbsp;<span>8 min</span>&nbsp;·&nbsp;<span>Jonathan Crussell</span>
+
+</div>
+  </header> 
+  <div class="post-content"><h2 id="recap">Recap<a hidden class="anchor" aria-hidden="true" href="#recap">#</a></h2>
+<p>For the last year, I have been working on
+<a href="https://github.com/forge-ext/forge">Forge</a>, a tiling window manager for GNOME,
+using Claude. This project <a href="/post/forge/">started</a> for personal use:
+I wanted to use a tiling window manager within GNOME, tried a few options, and
+liked Forge the most but found it a bit too buggy for me. The project has been
+<a href="https://github.com/forge-ext/forge/issues/336">looking for a new maintainer</a>
+for several years and has accumulated many open issues. Having just built <a href="/project/gamify-ccda/">a
+project</a> from scratch with Claude, I was curious to
+experiment with how to use Claude to navigate an existing code base.</p>
+<p>The first weeks included two parallel efforts: triaging and fixing the open
+issues, while also building a comprehensive test suite for the upstream repo.
+My idea was to use the test suite branch to determine if Claude broke any
+functionality while fixing bugs. It was also interesting to see Claude find
+bugs during testing. After exhausting all the issues that could be fixed with
+minor modifications, I had Claude merge the two branches and submitted a
+<a href="https://github.com/forge-ext/forge/pull/502">PR</a>, a cringe-worthy +13k LoC
+(mostly tests but still, too much for a single PR).</p>
+<p>The PR helped me better understand that the bottleneck for Forge was not
+patches, it was testing. Specifically, when I split the tests out into <a href="https://github.com/forge-ext/forge/pull/504">a
+standalone PR</a>,
+<a href="https://github.com/jmmaranan">@jmmaranan</a> replied:</p>
+<blockquote>
+<p>But again, we can include this mock testing harness on the core - but nothing
+can substitute running the harness on the real thing that pre-AI we do
+manually.</p>
+</blockquote>
+<p>If every patch requires building from source and a checklist of actions to
+manually perform, it is no wonder that PRs might sit open. Automating this
+testing seemed like an interesting challenge to tackle with Claude and, by
+<a href="/post/ai-for-testing/">early February</a>, I had a proof-of-concept of end-to-end
+testing running in GitHub CI. Around this point, my fork of Forge was stable,
+and my interests shifted to other projects.</p>
+<p>In <a href="/post/forge-e2e/">June</a>, I picked this project up again and end-to-end
+testing was my top priority. Fortunately, sandboxing had come a long way and I
+felt comfortable letting Claude &ldquo;play&rdquo; with containers until it got the
+end-to-end testing into a stable state.</p>
+<p>With the testing infrastructure in place, I then turned my attention to bug
+hunting. In <a href="/post/perfect-enemy-good/">July</a>, I wrote about auditing the
+extension for bugs repeatedly over a five week period and addressing over 140
+bugs. There seemed to be no end to the bugs, even though the extension was
+stable during daily use (to the point where I started publishing beta releases,
+e.g.,
+<a href="https://github.com/jcrussell/forge/releases/tag/v49-90-beta.2">v49-90-beta.2</a>).</p>
+<h2 id="fast-forward">Fast Forward<a hidden class="anchor" aria-hidden="true" href="#fast-forward">#</a></h2>
+<p>I took another break from Forge development, until mid-October, to focus on
+other projects. I wanted to merge the code upstream but after checking the
+GNOME extensions <a href="https://gjs.guide/extensions/review-guidelines/review-guidelines.html#extensions-must-not-be-ai-generated">AI
+policy</a>,
+I was sufficiently deterred. I have read a lot of Claude&rsquo;s changes over the
+many months of working on the extension but I was not confident that it would
+pass their review process. Instead, I decided to see if there was an end to the
+bugs that Claude could uncover and fix.</p>
+<p>In November, I decided it was time to cut a release. The first beta releases
+had been under the upstream version pattern (vXY-ZZ) where XY corresponds to
+the GNOME version and ZZ is assigned when the extension is uploaded to GNOME. I
+decided to break from this pattern and publish releases using calendar
+versioning. I also decided to publish the extension under its own identifier
+since it felt odd to use the upstream one still.
+<a href="https://github.com/jcrussell/forge/releases/tag/v2026.11.0">v2026.11.0</a> is the
+first release under the new paradigm.</p>
+<p>One of the more recent developments for testing the extension is using waves of
+Sonnet agents as testers. Specifically, I had subagents drive the existing
+programmatic access that the testing infrastructure uses and then let the
+subagent compare the resulting state against its expectations. Somewhat like an
+MCP for Forge. Since Sonnet is multimodal, it can even &ldquo;look&rdquo; at screenshots to
+&ldquo;see&rdquo; what went wrong. This approach discovered 54 bugs in about a week, from
+late November to 1 December, even after all my other efforts to identify bugs.</p>
+<p>Since late May, I have been using <a href="https://github.com/gastownhall/beads">Beads</a>
+to track the issues on this project. Initially, I was syncing the Beads to
+<a href="https://www.dolthub.com/repositories/jcrussell/forge">DoltHub</a> but switched
+over to using the Git repo itself in November. The beads database is a goldmine
+for retrospective bug analysis. After chasing bugs for months, I was interested
+in common themes across bugs that we could address as a bug class instead of
+individual bugs. A repeated pattern that Claude identified was multiple writers
+of the same state from different parts of the code. This inevitably leads to
+subtle bugs where state does not get updated in the same ways at each write.
+This motivated a refactor to extract out single owners of each piece of state
+managed by Forge.</p>
+<p>Here is what the database looks like, week by week:</p>
+<figure class="themed-figure">
+    <img class="only-light" loading="lazy" src="/img/forge-year-in-review/bugs-found-closed-light.svg" width="800" height="690" alt="Animated weekly bars of bugs found and closed from 26 May to 26 December 2026. Peaks follow a GitHub import and code sweep in June, audits in July and November, and fuzzing in late November. 141 remain open.">
+    <img class="only-dark" loading="lazy" src="/img/forge-year-in-review/bugs-found-closed-dark.svg" width="800" height="690" alt="Animated weekly bars of bugs found and closed from 26 May to 26 December 2026. Peaks follow a GitHub import and code sweep in June, audits in July and November, and fuzzing in late November. 141 remain open.">
+    <figcaption>Bugs found and closed each week, including bugs in the tests and CI. The spikes are from importing the GitHub issues, audit campaigns, fuzzing campaigns, and refactoring.</figcaption>
+</figure>
+
+<p>I decided to run an experimental refactor first and planned out a phased
+implementation with Claude. I was not sure what model would be the most
+effective at not introducing bugs while moving code so I decided to use Fable.
+To speed things up near the end, I switched to Opus writing the code and Fable
+reviewing it. This took a few weeks to run as I would fit in a phase when I had
+spare tokens. When the plan completed, it produced a report for what it had
+done with the following recommendation (condensed and paraphrased):</p>
+<blockquote>
+<p>Do not keep the line as a line. Port the pieces that stand alone:</p>
+<ul>
+<li>One owner for every timer.</li>
+<li>One record for everything Forge remembers about a window.</li>
+<li>A table of what changing each setting does, with a test that fails if a
+setting is missing.</li>
+<li>Separate modules for the tile size arithmetic and for the rules on which
+windows float.</li>
+<li>A check that the mocks in the unit tests behave like the real GNOME Shell.</li>
+<li>A gate that fails any test that logs an error.</li>
+</ul>
+</blockquote>
+<p>The report also credited the experimental refactor with finding around twenty
+real bugs.</p>
+<p>From the report, I had Claude carve out the pieces worth keeping into a <a href="https://github.com/jcrussell/forge/pull/19">new
+branch</a>. This process repeated a
+few times as I asked Claude in new sessions if we had actually carved out
+everything that we wanted to keep and it identified other useful things. From
+there, we fixed bugs identified by the refactoring itself (i.e., in main).
+Then, we audited for additional refactors in the same theme to implement. To
+cap off the branch, we audited and updated the documentation.</p>
+<p>To test that the refactor did not break anything, I had Claude flesh out the
+end-to-end suite. I wanted to see whether the same suite would pass on both
+main and the refactor branch. Of course, during this effort, Claude discovered
+new bugs in main, the refactor, and even the end-to-end test infrastructure.
+After iterating for a few days using /goal, Claude had developed a bloated test
+suite of 614 tests that took about 40 minutes to run on my local machine. I had
+Claude convert any tests that did not require GNOME into unit tests and distill
+the rest down to fit within a reasonable CI runtime. The new suite has <a href="https://github.com/jcrussell/forge/pull/21">already
+merged</a> to main, albeit with 24
+known failures. The refactor cuts the known failures on the same suite to six.</p>
+<p>Here is what the whole year looks like, one row per file:</p>
+<figure class="themed-figure">
+    <img class="only-light" loading="lazy" src="/img/forge-year-in-review/code-accordion-light.svg" width="800" height="1081" alt="Animated rows, one per source file, stretching to the right through 2026 with marks where each week&#39;s edits landed. Extension code goes from 8,048 to 17,563 lines. Tests grow alongside it from zero to 74,663 lines, wrapping onto 16 rows.">
+    <img class="only-dark" loading="lazy" src="/img/forge-year-in-review/code-accordion-dark.svg" width="800" height="1081" alt="Animated rows, one per source file, stretching to the right through 2026 with marks where each week&#39;s edits landed. Extension code goes from 8,048 to 17,563 lines. Tests grow alongside it from zero to 74,663 lines, wrapping onto 16 rows.">
+    <figcaption>Each row is a file, from its first line to its last. Highlights show that week&rsquo;s edits. The code doubled in 2026, from 8,048 to 17,563 lines. The tests went from zero to 74,663 lines.</figcaption>
+</figure>
+
+<h2 id="forge-in-2027">Forge in 2027<a hidden class="anchor" aria-hidden="true" href="#forge-in-2027">#</a></h2>
+<p>My first priority in 2027 is to merge the <a href="https://github.com/jcrussell/forge/pull/19">refactor
+PR</a>. I will merge it early after
+the v2027.1.0 release to give it plenty of time to soak before the v2027.2.0
+release. I plan to do lots of testing using Sonnet testers and use it myself
+for several weeks. If everything goes smoothly, I will probably spend a few
+sessions on bug fixes from the backlog. If not, those will have to wait until
+the following month.</p>
+<p>The refactor touches 365 files over 148 commits. Most of the growth is unit
+tests; the production code barely grew:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Area</th>
+					<th style="text-align: right">Added</th>
+					<th style="text-align: right">Removed</th>
+					<th style="text-align: right">Net</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Production code</td>
+					<td style="text-align: right">3,911</td>
+					<td style="text-align: right">3,887</td>
+					<td style="text-align: right">+24</td>
+			</tr>
+			<tr>
+					<td>Unit tests and mocks</td>
+					<td style="text-align: right">12,557</td>
+					<td style="text-align: right">4,497</td>
+					<td style="text-align: right">+8,060</td>
+			</tr>
+			<tr>
+					<td>E2E tests</td>
+					<td style="text-align: right">174</td>
+					<td style="text-align: right">1,462</td>
+					<td style="text-align: right">−1,288</td>
+			</tr>
+			<tr>
+					<td>Docs</td>
+					<td style="text-align: right">1,250</td>
+					<td style="text-align: right">1,005</td>
+					<td style="text-align: right">+245</td>
+			</tr>
+			<tr>
+					<td>Tooling and config</td>
+					<td style="text-align: right">473</td>
+					<td style="text-align: right">22</td>
+					<td style="text-align: right">+451</td>
+			</tr>
+			<tr>
+					<td>Icons</td>
+					<td style="text-align: right">0</td>
+					<td style="text-align: right">133</td>
+					<td style="text-align: right">−133</td>
+			</tr>
+			<tr>
+					<td><strong>Total</strong></td>
+					<td style="text-align: right"><strong>18,365</strong></td>
+					<td style="text-align: right"><strong>11,006</strong></td>
+					<td style="text-align: right"><strong>+7,359</strong></td>
+			</tr>
+	</tbody>
+</table>
+<p>It also fixes 61 bugs:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Priority</th>
+					<th style="text-align: right">Bugs</th>
+					<th>Examples</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>P2: visible misbehavior</td>
+					<td style="text-align: right">8</td>
+					<td>Swapping a fullscreen window blew its neighbor up to full screen. A window opened during an edge resize shrank to a few pixels. Swap and move did nothing next to a minimized window.</td>
+			</tr>
+			<tr>
+					<td>P3: narrow or latent</td>
+					<td style="text-align: right">45</td>
+					<td>A throw while drawing one group&rsquo;s title bars stopped every window from being placed. A tabbed group left with one window by a send to another workspace kept its title bar.</td>
+			</tr>
+			<tr>
+					<td>P4: minor</td>
+					<td style="text-align: right">8</td>
+					<td>Equal tiles differed by a pixel or two.</td>
+			</tr>
+			<tr>
+					<td><strong>Total</strong></td>
+					<td style="text-align: right"><strong>61</strong></td>
+					<td>60 in Forge, 1 in the end-to-end test tooling</td>
+			</tr>
+	</tbody>
+</table>
+<p>I am not sure there will ever be a point where Forge is bug free. It is
+certainly more stable than when I first started working on it. It has been a
+fun project to experiment with Claude and I have learned a lot about testing
+and squashing bugs. I am glad to have a tiling window manager again and excited
+to see others starting to use the fork too. Thanks to
+<a href="https://github.com/jmmaranan">@jmmaranan</a> for laying the groundwork!</p>
+<h2 id="links">Links<a hidden class="anchor" aria-hidden="true" href="#links">#</a></h2>
+<ul>
+<li><a href="https://github.com/jcrussell/forge/">Repo</a></li>
+<li><a href="https://github.com/jcrussell/forge/releases/latest">Latest release</a></li>
+<li><a href="https://github.com/jcrussell/forge/pull/19">Refactor PR</a></li>
+</ul>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="/tags/gnome/">GNOME</a></li>
+      <li><a href="/tags/window-manager/">Window Manager</a></li>
+      <li><a href="/tags/ai/">AI</a></li>
+      <li><a href="/tags/testing/">Testing</a></li>
+      <li><a href="/tags/automation/">Automation</a></li>
+    </ul>
+
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>© 2020-2026</span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copy';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'copied!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+</body>
+
+</html>
